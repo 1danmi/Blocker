@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Blocker</string>
+    <string name="service_description">Blocker reads the address bar in Chrome to find the sites on your list, and opens its own page in their place. It does not save or send the pages you open.</string>
+</resources>

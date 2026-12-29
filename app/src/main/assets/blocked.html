@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C0D0C">
+<title>{{SITE}} is blocked</title>
+<style>
+@font-face{font-family:Archivo;font-weight:400;src:url(/fonts/archivo_regular.woff) format('woff')}
+@font-face{font-family:Archivo;font-weight:600;src:url(/fonts/archivo_semibold.woff) format('woff')}
+@font-face{font-family:ArchivoWide;font-weight:800;src:url(/fonts/archivo_wide_heavy.woff) format('woff')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;src:url(/fonts/jetbrains_mono_medium.woff) format('woff')}
+:root{--ink:#111312;--line:#2B2E2C;--edge:#7F837D;--tx:#F3F1EB;--tx2:#D2CFC7;--mut:#A6A9A2;--v:#FF5A32;--v-soft:#FF9C80;
+  --sans:Archivo,system-ui,Roboto,sans-serif;--wide:ArchivoWide,Archivo,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:#0C0D0C}
+body{color:var(--tx);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.web{min-height:100vh;min-height:100dvh;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  padding:26px max(28px,env(safe-area-inset-right)) 34px max(28px,env(safe-area-inset-left));
+  background:radial-gradient(420px 380px at 116px 214px,#FF5A3221,transparent 70%),#0C0D0C}
+.web::before,.web::after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;border:1px solid #F3F1EB12;left:-108px;top:-10px;width:448px;height:448px}
+.web::after{left:-28px;top:70px;width:288px;height:288px;border-color:#F3F1EB1c}
+.web>*{position:relative;z-index:1}
+.w-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px var(--wide)}
+.mark{width:28px;height:28px;border-radius:9px;background:var(--v);display:grid;place-items:center;box-shadow:inset 0 -2px 0 #1113122e}
+.mark::after{content:"";width:55%;height:17%;border-radius:99px;background:var(--ink)}
+.w-on{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mut)}
+.w-on i{width:7px;height:7px;border-radius:50%;background:var(--v)}
+.sign{margin:92px 0 0 20px;width:136px;height:136px;border-radius:50%;background:var(--v);display:grid;place-items:center;
+  box-shadow:inset 0 2px 0 #ffffff47,inset 0 -8px 0 #11131229,0 0 0 12px #0C0D0C,0 0 0 13px #FF5A3259,0 34px 60px -18px #FF5A3270}
+.sign::after{content:"";width:78px;height:22px;border-radius:7px;background:var(--ink)}
+h1{margin:84px 0 0;font:800 54px/.98 var(--wide);letter-spacing:-.028em}
+h1 .hd{display:block;margin:0 0 12px;font:500 31px/1.15 var(--mono);letter-spacing:-.035em;color:var(--v-soft);overflow-wrap:anywhere}
+.w-p{margin:22px 0 0;font-size:18px;line-height:27px;color:var(--tx2);max-width:30ch}
+.w-p b{font:500 16px var(--mono);letter-spacing:-.02em;color:var(--tx);overflow-wrap:anywhere}
+.open{margin-top:32px;height:62px;padding:0 10px 0 24px;border-radius:20px;background:var(--tx);color:var(--ink);text-decoration:none;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:inset 0 -4px 0 #11131224,0 18px 28px -16px #000}
+.open span{width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--tx);display:grid;place-items:center}
+.open:active{transform:translateY(1px)}
+.open:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+.w-n{margin:20px 0 0;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mut)}
+.w-n b{font-weight:600;color:var(--tx)}
+.tally{display:flex;gap:4px}.tally i{width:3px;height:14px;border-radius:2px;background:var(--edge)}
+.w-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font:500 12.5px/1.4 var(--mono);color:var(--mut)}
+.spacer{flex:1;min-height:40px}
+</style>
+</head>
+<body>
+<main class="web">
+  <div class="w-top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Blocker</div>
+    <div class="w-on"><i aria-hidden="true"></i>Blocking is on</div>
+  </div>
+  <div class="sign" aria-hidden="true"></div>
+  <h1><span class="hd">{{SITE}}</span> is blocked</h1>
+  <p class="w-p">Blocker sent you here instead of <b>{{SITE}}</b>.</p>
+  <a class="open" href="intent://open#Intent;scheme=blocker;package=com.personal.blocker;end">Open Blocker<span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span></a>
+  <p class="w-n"><span class="tally" aria-hidden="true"><i></i><i></i><i></i></span><span><b>Blocked {{COUNT}}</b> today</span></p>
+  <div class="spacer"></div>
+  <div class="w-foot"><span>Served by Blocker on this phone</span><span>:8080</span></div>
+</main>
+</body>
+</html>
