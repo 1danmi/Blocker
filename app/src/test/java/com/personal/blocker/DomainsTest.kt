@@ -34,4 +34,23 @@ class DomainsTest {
         assertNull(Domains.match("notyoutube.com", list))
         assertNull(Domains.match("box.com", list))
     }
+
+    @Test fun schemeIsRemovedOnlyAtTheStart() { // audit A5
+        assertEquals("example.com", Domains.hostOf("example.com/?next=https://reddit.com"))
+        assertEquals("example.com", Domains.hostOf("example.com/#://reddit.com"))
+        assertEquals("example.com", Domains.hostOf("https://example.com/x?u=http://reddit.com"))
+        assertNull(Domains.match(Domains.hostOf("example.com/?next=https://reddit.com")!!, listOf("reddit.com")))
+    }
+
+    @Test fun longInputIsRejectedWithoutRegex() { // audit A1
+        val long = "a.".repeat(200_000) + "com"
+        assertNull(Domains.normalize(long))
+        assertNull(Domains.hostOf(long))
+        assertNull(Domains.normalize("a".repeat(250) + ".com"))
+    }
+
+    @Test fun spacesOnlyMatterInTheHost() {
+        assertEquals("reddit.com", Domains.hostOf("reddit.com/#a b"))
+        assertNull(Domains.hostOf("how to focus"))
+    }
 }

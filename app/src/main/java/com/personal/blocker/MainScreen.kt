@@ -108,6 +108,8 @@ fun MainScreen(serviceOn: Boolean, onOpenSetup: () -> Unit) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             Column(Modifier.fillMaxSize()) {
                 if (!serviceOn) ServiceWarning(onOpenSetup)
+                val portBusy by LocalServer.portBusy.collectAsState()
+                if (serviceOn && portBusy) PortWarning()
                 Row(
                     Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 22.dp, bottom = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -291,6 +293,25 @@ private fun ServiceWarning(onOpenSetup: () -> Unit) {
             Text("Open accessibility settings", color = C.ink, fontFamily = F.sans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             Spacer(Modifier.width(8.dp))
             IcOut(C.ink)
+        }
+    }
+}
+
+@Composable
+private fun PortWarning() {
+    Row(
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp).fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp)).background(C.vTint)
+            .border(BorderStroke(1.5.dp, C.v.copy(alpha = 0.55f)), RoundedCornerShape(18.dp))
+            .padding(16.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+    ) {
+        IcWarn(C.vSoft)
+        Spacer(Modifier.width(10.dp))
+        Column {
+            Text("Port 8080 is in use", color = C.tx, fontFamily = F.sans, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            Spacer(Modifier.height(2.dp))
+            Text("Another app is using port 8080, so the block page can't open. Blocker tries again by itself. Close the other app if this stays.", color = C.tx2, fontFamily = F.sans, fontSize = 14.sp, lineHeight = 20.sp)
         }
     }
 }
